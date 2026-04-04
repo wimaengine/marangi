@@ -32,6 +32,76 @@ describe("Testing `Color`", { concurrency: false }, () => {
         strictEqual(clone === color, false)
     })
 
+    test("instance `set` mutates in place", () => {
+        const color = new Color(0.1, 0.2, 0.3, 0.4)
+        const actual = color.set(0.5, 0.6, 0.7, 0.8)
+        const expected = new Color(0.5, 0.6, 0.7, 0.8)
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === color, true)
+    })
+
+    test("instance `copy` mutates in place", () => {
+        const color = new Color(0.1, 0.2, 0.3, 0.4)
+        const actual = color.copy(new Color(0.5, 0.6, 0.7, 0.8))
+        const expected = new Color(0.5, 0.6, 0.7, 0.8)
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === color, true)
+    })
+
+    test("instance `add` is pure", () => {
+        const color1 = new Color(0.1, 0.2, 0.3, 0.5)
+        const color2 = new Color(0.5, 0.3, 0.3, 0.3)
+        const actual = color1.add(color2)
+        const expected = new Color(0.6, 0.5, 0.6, 0.4)
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === color1, false)
+    })
+
+    test("instance `darken` is pure", () => {
+        const color = new Color(0.8, 0.6, 0.4, 0.2)
+        const actual = color.darken(0.5)
+        const expected = new Color(0.4, 0.3, 0.2, 0.2)
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === color, false)
+    })
+
+    test("instance `lighten` is pure", () => {
+        const color = new Color(0.1, 0.4, 0.6, 0.8)
+        const actual = color.lighten(0.5)
+        const expected = new Color(0.55, 0.7, 0.8, 0.8)
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === color, false)
+    })
+
+    test("instance `lerp` is pure", () => {
+        const from = new Color(0, 0, 0, 0)
+        const to = new Color(1, 1, 1, 1)
+        const actual = from.lerp(to, 0.25)
+        const expected = new Color(0.25, 0.25, 0.25, 0.25)
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === from, false)
+    })
+
+    test("instance `random` is pure", () => {
+        const originalRandom = Math.random
+        Math.random = () => 0.5
+
+        const color = new Color(0.1, 0.2, 0.3, 0.4)
+        const actual = color.random()
+        const expected = new Color(0.5, 0.5, 0.5, 1)
+
+        Math.random = originalRandom
+
+        deepStrictEqual(actual, expected)
+        strictEqual(actual === color, false)
+    })
+
     test("`Color.add` operates correctly", () => {
         const color1 = new Color(0.1, 0.2, 0.3, 0.4)
         const color2 = new Color(0.5, 0.4, 0.3, 0.2)

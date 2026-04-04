@@ -28,10 +28,13 @@ export class Color {
    * @param  g - Green component [0 .. 255].
    * @param  b - Blue component [0 .. 255].
    * @param alpha - Alpha value [0.0 .. 1.0].
-   * @returns  Reference to this object for method chaining.
+   * @returns This color instance.
    */
   set(r: number, g: number, b: number, alpha = 1.0) {
-    Color.set(r, g, b, alpha, this)
+    this.r = r
+    this.g = g
+    this.b = b
+    this.a = alpha
 
     return this
   }
@@ -47,10 +50,13 @@ export class Color {
   /**
    * Copy a color object or CSS color into this one.
    * @param color
-   * @returns Reference to this object for method chaining.
+   * @returns This color instance.
    */
   copy(color: Color) {
-    Color.copy(color, this)
+    this.r = color.r
+    this.g = color.g
+    this.b = color.b
+    this.a = color.a
 
     return this
   }
@@ -58,48 +64,60 @@ export class Color {
   /**
    * Blend this color with the given one using addition.
    *
-   * @returns Reference to this object for method chaining.
+   * @returns A new color instance.
    */
   add(color: Color) {
-    Color.add(this, color, this)
-
-    return this
+    return new Color(
+      this.r + color.r,
+      this.g + color.g,
+      this.b + color.b,
+      (this.a + color.a) / 2
+    )
   }
 
   /**
    * Darken this color value by 0..1.
    *
    * @param scale
-   * @returns Reference to this object for method chaining.
+   * @returns A new color instance.
    */
   darken(scale: number) {
-    Color.darken(this, scale, this)
-
-    return this
+    return new Color(
+      this.r * scale,
+      this.g * scale,
+      this.b * scale,
+      this.a
+    )
   }
 
   /**
    * Lighten this color value by 0..1.
    *
    * @param scale
-   * @returns Reference to this object for method chaining.
+   * @returns A new color instance.
    */
   lighten(scale: number) {
-    Color.lighten(this, scale, this)
-
-    return this
+    return new Color(
+      this.r + (1 - this.r) * scale,
+      this.g + (1 - this.g) * scale,
+      this.b + (1 - this.b) * scale,
+      this.a
+    )
   }
 
   /**
    * Linearly interpolate between this color and the given one.
    * @param color
    * @param alpha - With alpha = 0 being this color, and alpha = 1 being the given one.
-   * @returns Reference to this object for method chaining.
+   * @returns A new color instance.
    */
   lerp(color: Color, alpha: number) {
-    Color.lerp(this, color, alpha)
-
-    return this
+    return new Color(
+      lerp(this.r, color.r, alpha),
+      lerp(this.g, color.g, alpha),
+      lerp(this.b, color.b, alpha),
+      lerp(this.a, color.a, alpha)
+    )
   }
 
   /**
@@ -107,9 +125,12 @@ export class Color {
    * @returns
    */
   random() {
-    Color.random(this)
-
-    return this
+    return new Color(
+      Math.random(),
+      Math.random(),
+      Math.random(),
+      1
+    )
   }
 
   /**

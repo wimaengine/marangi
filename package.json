@@ -2,6 +2,18 @@
   "name": "marangi",
   "version": "0.1.0",
   "type": "module",
+  "description": "A lightweight utility library for working with colors.",
+  "license": "MIT",
+  "keywords": [
+    "color",
+    "colors",
+    "rgba",
+    "color space"
+  ],
+  "homepage": "https://github.com/wimaengine/marangi#readme",
+  "bugs": {
+    "url": "https://github.com/wimaengine/marangi/issues"
+  },
   "scripts": {
     "test": "node --test",
     "build": "npm run build:lib",
@@ -19,7 +31,7 @@
   "author": "Wima engine contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wimaengine/marangi.git"
+    "url": "git+https://github.com/wimaengine/marangi.git"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.3",

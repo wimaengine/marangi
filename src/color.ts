@@ -1,4 +1,4 @@
-import {lerp} from 'hisabati'
+import {fuzzyEqual, lerp} from 'hisabati'
 /**
  * A color manipulation class.
  */
@@ -113,6 +113,16 @@ export class Color {
   }
 
   /**
+   * Compare this color with another one using a tolerance.
+   * @param color
+   * @param tolerance - Maximum allowed per-channel difference.
+   * @returns Whether all components are approximately equal.
+   */
+  fuzzyEqual(color: Color, tolerance = 0.00001) {
+    return Color.fuzzyEqual(this, color, tolerance)
+  }
+
+  /**
    * @param r
    * @param g
    * @param b
@@ -219,6 +229,20 @@ export class Color {
       1,
       out
     )
+  }
+
+  /**
+   * Compare two colors using a tolerance.
+   * @param color1
+   * @param color2
+   * @param tolerance - Maximum allowed per-channel difference.
+   * @returns Whether all components are approximately equal.
+   */
+  static fuzzyEqual(color1: Color, color2: Color, tolerance = 0.00001) {
+    return fuzzyEqual(color1.r, color2.r, tolerance)
+      && fuzzyEqual(color1.g, color2.g, tolerance)
+      && fuzzyEqual(color1.b, color2.b, tolerance)
+      && fuzzyEqual(color1.a, color2.a, tolerance)
   }
 
   /**

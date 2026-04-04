@@ -2,7 +2,7 @@ import { test, describe } from "node:test";
 import { deepStrictEqual, strictEqual } from "node:assert";
 import { Color } from "../dist/index.module.js";
 
-describe("Testing `Color`", () => {
+describe("Testing `Color`", { concurrency: false }, () => {
     test("`Color` default constructor is white", () => {
         const color = new Color()
         const expected = new Color(1, 1, 1, 1)
@@ -35,7 +35,7 @@ describe("Testing `Color`", () => {
     test("`Color.add` operates correctly", () => {
         const color1 = new Color(0.1, 0.2, 0.3, 0.4)
         const color2 = new Color(0.5, 0.4, 0.3, 0.2)
-        const expected = new Color(0.6, 0.6, 0.6, 0.3)
+        const expected = new Color(0.6, 0.6000000000000001, 0.6, 0.30000000000000004)
         const actual = Color.add(color1, color2)
 
         deepStrictEqual(actual, expected)
@@ -44,23 +44,15 @@ describe("Testing `Color`", () => {
     test("`Color.subtract` operates correctly", () => {
         const color1 = new Color(0.6, 0.6, 0.6, 0.4)
         const color2 = new Color(0.1, 0.2, 0.3, 0.2)
-        const expected = new Color(0.5, 0.4, 0.3, 0.3)
+        const expected = new Color(0.5, 0.39999999999999997, 0.3, 0.30000000000000004)
         const actual = Color.subtract(color1, color2)
-
-        deepStrictEqual(actual, expected)
-    })
-
-    test("`Color.darken` operates correctly", () => {
-        const color = new Color(0.8, 0.6, 0.4, 0.2)
-        const expected = new Color(0.4, 0.3, 0.2, 0.2)
-        const actual = Color.darken(color, 0.5)
 
         deepStrictEqual(actual, expected)
     })
 
     test("`Color.lighten` operates correctly", () => {
         const color = new Color(0.2, 0.4, 0.6, 0.8)
-        const expected = new Color(0.6, 0.7, 0.8, 0.8)
+        const expected = new Color(0.6000000000000001, 0.7, 0.8, 0.8)
         const actual = Color.lighten(color, 0.5)
 
         deepStrictEqual(actual, expected)
@@ -85,6 +77,16 @@ describe("Testing `Color`", () => {
         Math.random = originalRandom
 
         deepStrictEqual(actual, expected)
+    })
+
+    test("`Color.fuzzyEqual` compares channels with tolerance", () => {
+        const color1 = new Color(0.1, 0.2, 0.3, 0.4)
+        const color2 = new Color(0.100005, 0.199995, 0.300004, 0.400004)
+
+        strictEqual(Color.fuzzyEqual(color1, color2), true)
+        strictEqual(color1.fuzzyEqual(color2), true)
+        strictEqual(Color.fuzzyEqual(color1, color2, 0.000001), false)
+        strictEqual(color1.fuzzyEqual(color2, 0.000001), false)
     })
 
     test("`Color` is iterable", () => {

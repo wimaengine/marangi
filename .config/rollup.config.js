@@ -41,7 +41,6 @@ export default [{
     name,
     esModule: false,
     exports: "named",
-    sourcemap: true,
     banner
   }
 },
@@ -55,7 +54,6 @@ export default [{
     file: "dist/index.module.js",
     format: "esm",
     exports: "named",
-    sourcemap: true,
     banner
   },
 },

@@ -1,4 +1,4 @@
-import {fuzzyEqual, lerp} from 'hisabati'
+import { fuzzyEqual, lerp } from 'hisabati'
 /**
  * A color manipulation class.
  */
@@ -144,6 +144,14 @@ export class Color {
   }
 
   /**
+   * Convert this color into plain serializable data.
+   * @returns {ColorLike} A plain color object.
+   */
+  serialize(): ColorLike {
+    return Color.serialize(this)
+  }
+
+  /**
    * @param r
    * @param g
    * @param b
@@ -267,9 +275,58 @@ export class Color {
   }
 
   /**
+   * Convert a color instance to a serializable plain object.
+   * @param value - Color instance to convert.
+   * @returns A plain object containing the color channels.
+   */
+  static serialize(value: Color): ColorLike {
+    return {
+      r: value.r,
+      g: value.g,
+      b: value.b,
+      a: value.a
+    }
+  }
+
+  /**
+   * Copy serializable color data into a color instance.
+   * @param value - Serialized color data.
+   * @param out - Color instance to write into.
+   * @returns The populated color instance.
+   */
+  static deserialize(value: ColorLike, out = new Color()): Color {
+    out.r = value.r
+    out.g = value.g
+    out.b = value.b
+    out.a = value.a
+
+    return out
+  }
+
+  /**
+   * Check whether a value matches the serialized color shape.
+   * @param value - Value to validate.
+   * @returns Whether the value is a valid serialized color.
+   */
+  static validateSerial(value: unknown): value is ColorLike {
+    if (!value || typeof value !== 'object') {
+      return false
+    }
+
+    if (!('r' in value) || !('g' in value) || !('b' in value) || !('a' in value)) {
+      return false
+    }
+
+    return typeof value.r === 'number' &&
+      typeof value.g === 'number' &&
+      typeof value.b === 'number' &&
+      typeof value.a === 'number'
+  }
+
+  /**
    * Allows for iteration of components.
    */
-  *[Symbol.iterator]():IterableIterator<number> {
+  *[Symbol.iterator](): IterableIterator<number> {
     yield this.r
     yield this.g
     yield this.b
@@ -299,4 +356,14 @@ export class Color {
 
   /** A cyan color constant. */
   static readonly CYAN = new Color(0, 1, 1)
+}
+
+/**
+ * Serializable color channel data.
+ */
+export type ColorLike = {
+  r: number;
+  g: number;
+  b: number;
+  a: number;
 }
